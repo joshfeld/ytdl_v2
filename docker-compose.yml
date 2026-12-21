@@ -1,12 +1,15 @@
-version: "3"
 services:
   ytdl:
-    build: .
+    build:
+      context: .
+      args:
+        BUILDKIT_NO_VCS_INFO: "1"
     ports: 
-      - 5000:5000
+      - 5050:5050
     volumes:
       - .:/ytdl
-      - /mnt/f/Programming/Files:/files
+      - /mnt/g/Programming/Files:/files
     environment:
       FLASK_DEBUG: True
+      FLASK_RUN_PORT: 5050
     restart: unless-stopped
