@@ -10,7 +10,11 @@ class URLForm(FlaskForm):
         choices=[("192k", "192k"), ("256k", "256k"), ("320k", "320k")],
         default="256k",
     )
-    vid = wtforms.BooleanField("Keep video?")
+    download_type = wtforms.SelectField(
+        "Download type:",
+        choices=[("audio", "Audio only"), ("video", "Video only"), ("both", "Both (Video + Audio)")],
+        default="audio",
+    )
     run = wtforms.SubmitField("Run")
 
 

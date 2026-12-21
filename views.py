@@ -12,7 +12,7 @@ def index():
     if dl_form.validate_on_submit():
         file, name, mime = util.zip_files()
         return send_file(
-            file, attachment_filename=name, as_attachment=True, mimetype=mime
+            file, download_name=name, as_attachment=True, mimetype=mime
         )
     return render_template("index.html", form=form, dl_form=dl_form)
 
@@ -24,7 +24,7 @@ def convert():
     if request.method == "POST":
         if form.validate_on_submit():
             links = form.urls.data.splitlines()
-            ytget = Convert(form.vid.data, form.bit.data)
+            ytget = Convert(form.download_type.data, form.bit.data)
             ytget.clear_files()
             for yturl in links:
                 ytget.dl_convert(yturl)
